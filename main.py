@@ -1,5 +1,13 @@
 import os
 import sys
+
+# En Windows la consola usa cp1252 por defecto y no puede imprimir los emoji
+# de los mensajes de arranque. Forzamos UTF-8 antes de importar los servicios.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
